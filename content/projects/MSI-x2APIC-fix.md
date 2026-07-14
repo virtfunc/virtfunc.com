@@ -1,5 +1,5 @@
 ---
-title: "Fixing x2APIC on MSI boards linux"
+title: "Fixing x2APIC on MSI boards for linux"
 date: 2026-07-13
 categories: 
   - "projects"
@@ -9,7 +9,7 @@ tags:
 
 # Motivation
 
-x2APIC allowes for more efficient virtualization by avoiding MMIO exits and instead switching to MSRs for management of the APIC. On the MSI motherboards I possess, (PRO X870-P WIFI and PRO B650M-A WIFI), x2APIC cannot be used by default.
+x2APIC allowes for more efficient virtualization by avoiding MMIO exits and instead switching to MSRs for management of the APIC. It also allows for more than 255 cores, but that is not important yet for desktop CPUs. On the MSI motherboards I possess, (PRO X870-P WIFI and PRO B650M-A WIFI), x2APIC cannot be used by default, so virtualization overhead is heavier.
 
 # Unhiding the option
 
@@ -75,4 +75,6 @@ Translating to the UEFIPatch format:
 I tested these and found them to be working on a few different vendors of varying AM5 chipset types.
 
 # Performance
+[Benchmarks suggest](https://patchew.org/Xen/20231103144537.90914-1-roger.pau@citrix.com/) that for a 96 core system, there is about a 10% performance regression for IPI delivery when using physical mode for the Xen Hypervisor. For a desktop class CPU with 16 cores, this performance overhead is likely much smaller.
 
+At this time I have not completed my own benchmarks to verify this claim.
