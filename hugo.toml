@@ -131,6 +131,11 @@ theme = "re-terminal"
             identifier = "insecureboot"
             name = "InsecureBoot"
             url = "/projects/insecureboot"
+        [[languages.en.menu.main]]
+            parent = "Projects"
+            identifier = "msi-x2apic-fix"
+            name = "MSI x2apic fix"
+            url = "/projects/msi-x2apic-fix"
 
         # Info
         [[languages.en.menu.main]]
