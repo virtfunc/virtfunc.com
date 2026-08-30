@@ -91,3 +91,7 @@ This patch functions as expected on my MSI AM5 motherboard, here are the results
 By combining this firmware patch with a secure boot patch, (e.g. [InsecureBoot](/projects/insecureboot)), and UEFI bootkit that replays clean logs while loading a malicous payload, it is possible to pass boot attestation for applications that require it.
 
 A wasm based UEFIPatch (with this patch available to apply in a few clicks) is available at [https://uefipatch.virtfunc.com/](https://uefipatch.virtfunc.com/)
+
+# Future Work
+
+This patch is a very blunt instrument, a better solution would involve embedding a signal in the EFI binary to request that the firmware does not measure the image.
