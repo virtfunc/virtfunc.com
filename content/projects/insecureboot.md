@@ -141,6 +141,6 @@ Dumping of firmware remains the only viable detection method, and comes with its
 
 ### TPM PCRs
 
-If your TPM is enabled, loading different EFI executables will affect the PCRs. This alone is not a detection vector because PCRs only represent a hash of the computer's state and can change with different hardware and firmware configurations (such as updating firmware or changing UEFI settings). However, you will almost certainly get a different hash for your PCRs when loading your own UEFI code.  
+If your TPM is enabled, loading different EFI executables will affect the PCRs. This alone is not a detection vector because PCRs only represent a hash of the computer's state and can change with different hardware and firmware configurations (such as updating firmware or changing UEFI settings). However, you will almost certainly get a different hash for your PCRs when loading your own UEFI code.
   
-While the PCRs themselves are not a detection vector, they are a hash of the logs that have been added to TPM event log. On a system with properly functioning measured boot, any loaded EFI module will produce an entry in the log.
+While the PCRs themselves are not a detection vector, they are a hash of the logs that have been added to TPM event log. On a system with properly functioning measured boot, any loaded EFI module will produce an entry in the log. You may want to consider a solution to prevent log extension by the firmware (e.g. [TPM2 AntiLog](/projects/tpm2-antilog/)).

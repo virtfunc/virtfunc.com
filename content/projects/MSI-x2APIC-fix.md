@@ -22,7 +22,7 @@ To enable x2APIC, the UEFI firmware can be modified to unhide the full CBS menu 
 Currently, linux defaults to x2APIC cluster mode, which for some reason I have not tried to figure out yet, behaves poorly on these MSI motherboards. A quick workaround I found was to set `x2apic_phys` in the kernel commandline. This forces using the APIC in physical mode instead of the broken cluster mode.
 
 # Linux behaviour
-Linux will default to cluster mode if the flags at offset `0x70` in the `FACP` table require x2APIC physical mode. Below are the flags that are set for my MSI motherboard.
+Linux will default to cluster mode if the flags at offset `0x70` in the `FACP` table don't require x2APIC physical mode. Below are the flags that are set for my MSI motherboard.
 ```dsl
 [070h 0112 004h]       Flags (decoded below) : 0003C5A5
       WBINVD instruction is operational (V1) : 1
@@ -77,4 +77,4 @@ I tested these and found them to be working on a few different vendors of varyin
 # Performance
 [Benchmarks suggest](https://patchew.org/Xen/20231103144537.90914-1-roger.pau@citrix.com/) that for a 96 core system, there is about a 10% performance regression for IPI delivery when using physical mode for the Xen Hypervisor. For a desktop class CPU with 16 cores, this performance overhead is likely much smaller.
 
-At this time I have not completed my own benchmarks to verify this claim.
+At this time I have not completed my own benchmarks to verify this claim. I have also not validated that this solution results in the correct behaviour for interrupt delivery, use at your own risk.
