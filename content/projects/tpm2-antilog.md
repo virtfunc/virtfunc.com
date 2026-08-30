@@ -94,4 +94,4 @@ A wasm based UEFIPatch (with this patch available to apply in a few clicks) is a
 
 # Future Work
 
-This patch is a very blunt instrument, a better solution would involve embedding a signal in the EFI binary to request that the firmware does not measure the image.
+This patch is a very blunt instrument, a better solution would involve embedding a flag in the EFI binary to request that the firmware does not measure the image.

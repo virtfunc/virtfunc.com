@@ -96,5 +96,7 @@ Using this patch, it is possible to fully bypass CPUID based timing attacks. Wit
 
 ![](/images/unintercept-cpuid/vmaware_bypass.png)
 
-## Alternatives
-A simpler method involving passing through host `CPUID` for the entire VM runtime is possible, but outside the scope of this article. Using this method, the configuration of the guest `CPUID` in QEMU is completely irrelevant, because only what the silicon reports will be seen when executing `CPUID`.
+## Remarks
+A simpler method involving passing through host `CPUID` for the entire VM runtime is possible, but outside the scope of this article. 
+
+Using this method, the QEMU side configuration of the guest `CPUID` becomes partially ineffective, because the "baremetal CPUID" will be seen when executing `CPUID`. Care must be taken to not disable emulation of features that will be presented to the guest, as a lot of software does not handle unexpected #GP's gracefully.
