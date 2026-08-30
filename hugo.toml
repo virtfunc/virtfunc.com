@@ -134,7 +134,7 @@ theme = "re-terminal"
         [[languages.en.menu.main]]
             parent = "Projects"
             identifier = "msi-x2apic-fix"
-            name = "MSI x2apic fix"
+            name = "MSI x2APIC fix"
             url = "/projects/msi-x2apic-fix"
 
         # Info
