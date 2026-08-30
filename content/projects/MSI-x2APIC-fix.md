@@ -62,19 +62,20 @@ Then the PE32 image was extracted and opened in IDA. An immediate value search w
 
 ![](/images/MSI-x2APIC-fix/IDA_function.png)
 
-Using this, and the knowledge that this function appears to be reused on many boards, we obtain the following signatures for these functions:
+Using this, and the knowledge that this function appears to be reused on many boards, we obtain the following signature for this code segment:
 ```
-C7 ?? 70 A5 C5 03 00    (standard regs) -> C7..70A5C50300
-4? C7 ?? 70 A5 C5 03 00 (extended regs) -> 4.C7..70A5C50300
+C7 ?? 70 A5 C5 03 00 -> C7..70A5C50300
 ```
 Translating to the UEFIPatch format:
 ```
 16D0A23E-C09C-407D-A14A-AD058FDD0CA1 10 P:C7..70A5C50300:C7..70A5C50B00
-16D0A23E-C09C-407D-A14A-AD058FDD0CA1 10 P:4.C7..70A5C50300:4.C7..70A5C50B00
 ```
-I tested these and found them to be working on a few different vendors of varying AM5 chipset types.
+I tested this and found that the patch applies on a few different vendors of varying AM5 chipset types.
 
 # Performance
 [Benchmarks suggest](https://patchew.org/Xen/20231103144537.90914-1-roger.pau@citrix.com/) that for a 96 core system, there is about a 10% performance regression for IPI delivery when using physical mode for the Xen Hypervisor. For a desktop class CPU with 16 cores, this performance overhead is likely much smaller.
 
 At this time I have not completed my own benchmarks to verify this claim. I have also not validated that this solution results in the correct behaviour for interrupt delivery, use at your own risk.
+
+# Remarks
+Given that this patch applies on other vendors, and assuming they have working cluster mode x2APIC, then this is a bandaid patch to a deeper issue of broken x2APIC cluster mode on affected MSI motherboards. I have not yet looked into why x2APIC cluster mode does not function on these MSI boards. Windows behaves fine in all `Local APIC Mode` settings.
