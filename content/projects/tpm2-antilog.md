@@ -59,7 +59,7 @@ The resultant bytes are:
 
 `48 8B C4 48 89 58 10 4C 89 40 18 48 89 48 08 55 56 57 41 54 41 55 41 56 41 57 48 83 EC`
 
-This was findable on most firmwares, but I've noticed recently that some new firmware builds have some structural changes, thus the following signature matches both cases:
+This was present on most firmwares, but I've noticed recently that some new firmware builds have some structural changes, thus the following signature handles these two cases:
 
 `48 8B C4 48 89 58 10 4? 89 ?? ?? 4? 89 4? ?8 ?? ?? ?? ?? ?? 41 5? 41 5? 41`
 
@@ -86,7 +86,7 @@ The final patch, after converting to a format UEFIPatch can use, is as follows:
 
 # Results
 
-This patch functions as expected on my MSI AM5 motherboard, here are the results of the PCRs after the patch. The PCR0 remains but does not produce any meaningful logs related to the boot chain (other than the hash, which is not an indicator of compromised enviornment alone). The measurement into PCR0 occurs in a different part of the boot chain, thus the PCR is populated.
+This patch functions as expected on my MSI AM5 motherboard, here are the results of the PCRs after the patch. PCR0 still contains at least one measurement, but I believe this is only the `EV_S_CRTM_VERSION`, which is unaffected by these patches. I have not verified this.
 
 ![](/images/tpm2-antilog/final_pcrs.png)
 
