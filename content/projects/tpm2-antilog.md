@@ -59,7 +59,7 @@ The resultant bytes are:
 
 `48 8B C4 48 89 58 10 4C 89 40 18 48 89 48 08 55 56 57 41 54 41 55 41 56 41 57 48 83 EC`
 
-This worked for most binaries, but I've noticed recently that new firmware builds have some structural changes, thus the following signature matches both cases on modern firmware:
+This was findable on most firmwares, but I've noticed recently that some new firmware builds have some structural changes, thus the following signature matches both cases:
 
 `48 8B C4 48 89 58 10 4? 89 ?? ?? 4? 89 4? ?8 ?? ?? ?? ?? ?? 41 5? 41 5? 41`
 
@@ -69,10 +69,10 @@ This appears to work for many modern AMI binaries, but for some older ones, the 
 
 # Patch
 
-In either case the function can be patched out by replacing these bytes with the following instructions, padded with extra C3 (ret) to match the length of the search bytes. Obviously we do not care about the code we are overwriting because it will never be executed under our patch.
+In either case measurement can be avoided by replacing the measurement function with a stub that returns EFI_SUCCESS early.
 
 ```
-48 31 C0   xor rax, rax   
+48 31 C0   xor rax, rax   (0x0 = EFI_SUCCESS)
 C3         ret
 ```
 
