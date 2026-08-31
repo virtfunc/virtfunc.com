@@ -59,6 +59,10 @@ The resultant bytes are:
 
 `48 8B C4 48 89 58 10 4C 89 40 18 48 89 48 08 55 56 57 41 54 41 55 41 56 41 57 48 83 EC`
 
+This worked for most binaries, but I've noticed recently that new firmware builds have some structural changes, thus the following signature matches both cases on modern firmware:
+
+`48 8B C4 48 89 58 10 4? 89 ?? ?? 4? 89 4? ?8 ?? ?? ?? ?? ?? 41 5? 41 5? 41`
+
 This appears to work for many modern AMI binaries, but for some older ones, the function signature is vastly different:
 
 `4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 48 89 4C 24 08 48 81 EC E8 01 00 00 48 C7`
@@ -76,8 +80,8 @@ The final patch, after converting to a format UEFIPatch can use, is as follows:
 
 ```patch
 # Return EFI_SUCCESS early in AMI's internal HashLogExtendEvent function.   
-39045756-FCA3-49BD-8DAE-C7BAE8389AFF 10 P:488BC4488958104C8940184889480855565741544155415641574883EC:4831C0C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3  
-39045756-FCA3-49BD-8DAE-C7BAE8389AFF 10 P:4C894C24204C89442418488954241048894C24084881ECE801000048C7:4831C0C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3
+39045756-FCA3-49BD-8DAE-C7BAE8389AFF 10 P:488BC4488958104.89....4.894..8..........415.415.41:4831C0C3..........................................
+39045756-FCA3-49BD-8DAE-C7BAE8389AFF 10 P:4C894C24204C89442418488954241048894C24084881ECE801000048C7:4831C0C3..................................................
 ```
 
 # Results
