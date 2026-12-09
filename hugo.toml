@@ -106,16 +106,16 @@ theme = "re-terminal"
             identifier = "bootguard-psb-checker"
             name = "BootGuard / PSB Checker"
             url = "/projects/bootguard-psb-checker"
-        [[languages.en.menu.main]]
-            parent = "Projects"
-            identifier = "pingplot"
-            name = "PingPlot"
-            url = "/projects/pingplot"
-        [[languages.en.menu.main]]
-            parent = "Projects"
-            identifier = "kvm-rapid-iteration"
-            name = "KVM Rapid Iteration"
-            url = "/projects/kvm-rapid-iteration"
+#        [[languages.en.menu.main]]
+#            parent = "Projects"
+#            identifier = "pingplot"
+#            name = "PingPlot"
+#            url = "/projects/pingplot"
+#        [[languages.en.menu.main]]
+#            parent = "Projects"
+#            identifier = "kvm-rapid-iteration"
+#            name = "KVM Rapid Iteration"
+#            url = "/projects/kvm-rapid-iteration"
         [[languages.en.menu.main]]
             parent = "Projects"
             identifier = "tpm2-antilog"

@@ -16,10 +16,11 @@ x2APIC allowes for more efficient virtualization by avoiding MMIO exits and inst
 On the MSI motherboards I possess, (PRO X870-P WIFI and PRO B650M-A WIFI), `Local APIC Mode` is a hidden AMD CBS setting.
 
 To enable x2APIC, the UEFI firmware can be modified to unhide the full CBS menu (see [UEFI-Editor](https://boringboredom.github.io/UEFI-Editor/) for a guide). After unhiding the full CBS menu, the user can set the `Local APIC Mode` in UEFI.
+
 ![](/images/MSI-x2APIC-fix/MSI_CPU_Common_Options.png)
 
-# Fixing linux
-Currently, linux defaults to x2APIC cluster mode, which for some reason I have not tried to figure out yet, behaves poorly on these MSI motherboards. A quick workaround I found was to set `x2apic_phys` in the kernel commandline. This forces using the APIC in physical mode instead of the broken cluster mode.
+# Fixing Linux
+Currently, Linux defaults to x2APIC cluster mode, which for some reason I have not tried to figure out yet, behaves poorly on these MSI motherboards. A quick workaround I found was to set `x2apic_phys` in the kernel commandline. This forces using the APIC in physical mode instead of the broken cluster mode.
 
 # Linux behaviour
 Linux will default to cluster mode if the flags at offset `0x70` in the `FACP` table don't require x2APIC physical mode. Below are the flags that are set for my MSI motherboard.
