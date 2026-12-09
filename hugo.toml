@@ -106,6 +106,9 @@ theme = "re-terminal"
             identifier = "bootguard-psb-checker"
             name = "BootGuard / PSB Checker"
             url = "/projects/bootguard-psb-checker"
+
+# these projects still exist but are too useless to have up here.
+
 #        [[languages.en.menu.main]]
 #            parent = "Projects"
 #            identifier = "pingplot"
@@ -116,6 +119,11 @@ theme = "re-terminal"
 #            identifier = "kvm-rapid-iteration"
 #            name = "KVM Rapid Iteration"
 #            url = "/projects/kvm-rapid-iteration"
+        [[languages.en.menu.main]]
+            parent = "Projects"
+            identifier = "bpf-kvm-trace.md"
+            name = "BPF KVM Trace"
+            url = "/projects/bpf-kvm-trace.md"
         [[languages.en.menu.main]]
             parent = "Projects"
             identifier = "tpm2-antilog"
