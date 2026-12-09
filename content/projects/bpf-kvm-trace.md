@@ -20,8 +20,8 @@ I needed a tool to quickly help me figure out what was going wrong in my KVM VMs
 
 As of the time of this writing, traces MSR, CPUID, IO, and ECAM (when given base) exits.
 
-For more up to date look at features, check the repo below.
+For greater detail and a more up to date look at features, check the repo below.
 
 ## Link
 
-https://github.com/virtfunc/bpf_kvm_trace
+[https://github.com/virtfunc/bpf_kvm_trace](https://github.com/virtfunc/bpf_kvm_trace)

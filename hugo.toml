@@ -131,9 +131,9 @@ theme = "re-terminal"
             url = "/projects/tpm2-antilog"
         [[languages.en.menu.main]]
             parent = "Projects"
-            identifier = "wasm-uefipatch"
-            name = "UEFIPatch Online"
-            url = "https://uefipatch.virtfunc.com/"
+            identifier = "wasm-uefi-patching.md"
+            name = "Online UEFI Patching"
+            url = "https://utk.virtfunc.com/"
         [[languages.en.menu.main]]
             parent = "Projects"
             identifier = "insecureboot"
