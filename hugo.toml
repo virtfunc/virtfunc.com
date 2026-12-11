@@ -98,9 +98,24 @@ theme = "re-terminal"
         # Projects
         [[languages.en.menu.main]]
             parent = "Projects"
-            identifier = "unintercept-cpuid"
-            name = "Unintercept CPUID"
-            url = "/projects/unintercept-cpuid"
+            identifier = "acer-swift-3-coreboot"
+            name = "Acer Swift 3 Coreboot"
+            url = "/projects/acer-swift-3-coreboot.md"
+        [[languages.en.menu.main]]
+            parent = "Projects"
+            identifier = "msi-x2apic-fix"
+            name = "MSI x2APIC Fix"
+            url = "/projects/msi-x2apic-fix"
+        [[languages.en.menu.main]]
+            parent = "Projects"
+            identifier = "wasm-uefi-patching.md"
+            name = "Online UEFI Patching"
+            url = "https://utk.virtfunc.com/"
+        [[languages.en.menu.main]]
+            parent = "Projects"
+            identifier = "bpf-kvm-trace.md"
+            name = "BPF KVM Trace"
+            url = "/projects/bpf-kvm-trace.md"
         [[languages.en.menu.main]]
             parent = "Projects"
             identifier = "bootguard-psb-checker"
@@ -119,11 +134,7 @@ theme = "re-terminal"
 #            identifier = "kvm-rapid-iteration"
 #            name = "KVM Rapid Iteration"
 #            url = "/projects/kvm-rapid-iteration"
-        [[languages.en.menu.main]]
-            parent = "Projects"
-            identifier = "bpf-kvm-trace.md"
-            name = "BPF KVM Trace"
-            url = "/projects/bpf-kvm-trace.md"
+
         [[languages.en.menu.main]]
             parent = "Projects"
             identifier = "tpm2-antilog"
@@ -131,20 +142,14 @@ theme = "re-terminal"
             url = "/projects/tpm2-antilog"
         [[languages.en.menu.main]]
             parent = "Projects"
-            identifier = "wasm-uefi-patching.md"
-            name = "Online UEFI Patching"
-            url = "https://utk.virtfunc.com/"
-        [[languages.en.menu.main]]
-            parent = "Projects"
             identifier = "insecureboot"
             name = "InsecureBoot"
             url = "/projects/insecureboot"
         [[languages.en.menu.main]]
             parent = "Projects"
-            identifier = "msi-x2apic-fix"
-            name = "MSI x2APIC fix"
-            url = "/projects/msi-x2apic-fix"
-
+            identifier = "unintercept-cpuid"
+            name = "Unintercept CPUID"
+            url = "/projects/unintercept-cpuid"
         # Info
         [[languages.en.menu.main]]
             parent = "Info"
